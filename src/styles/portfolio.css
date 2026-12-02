@@ -126,7 +126,6 @@
   padding: 0;
   overflow: hidden;
   background: #ddd6c9;
-  cursor: zoom-in;
   text-align: left;
   transition: box-shadow 0.4s var(--ease);
 }

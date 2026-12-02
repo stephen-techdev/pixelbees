@@ -1,9 +1,7 @@
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion, motion } from "framer-motion";
 import type { ReactNode } from "react";
 import { WHATSAPP_DEFAULT_MESSAGE, whatsappHref } from "../config";
-import { scrollToTop } from "../lib/scroll";
-import { WhatsApp, ChevronUp } from "./Icons";
+import { WhatsApp } from "./Icons";
 
 /**
  * Fixed, bottom-right WhatsApp entry point.
@@ -12,21 +10,6 @@ import { WhatsApp, ChevronUp } from "./Icons";
 export function WhatsAppButton() {
   const reduce = useReducedMotion();
   const href = whatsappHref();
-  const [showBackToTop, setShowBackToTop] = useState(false);
-
-  // Show back-to-top arrow when user scrolls down
-  useEffect(() => {
-    let timeoutId: NodeJS.Timeout;
-    const handleScroll = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        const isAtTop = window.pageYOffset <= 0;
-        setShowBackToTop(!isAtTop);
-      }, 150);
-    };
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   if (!href) {
     return (
@@ -40,19 +23,6 @@ export function WhatsAppButton() {
         <span className="wa-float__tip" aria-hidden="true">
           WhatsApp number coming soon
         </span>
-        {showBackToTop && (
-          <button
-            type="button"
-            className="wa-float__back-to-top"
-            onClick={() => {
-              if (reduce) window.scrollTo(0, 0);
-              else scrollToTop();
-            }}
-            aria-label="Back to top"
-          >
-            <ChevronUp className="wa-float__back-to-top-icon" />
-          </button>
-        )}
       </div>
     );
   }
@@ -75,19 +45,6 @@ export function WhatsAppButton() {
       <span className="wa-float__tip" aria-hidden="true">
         Chat with us on WhatsApp
       </span>
-      {showBackToTop && (
-        <button
-          type="button"
-          className="wa-float__back-to-top"
-          onClick={() => {
-            if (reduce) window.scrollTo(0, 0);
-            else scrollToTop();
-          }}
-          aria-label="Back to top"
-        >
-          <ChevronUp className="wa-float__back-to-top-icon" />
-        </button>
-      )}
     </motion.a>
   );
 }

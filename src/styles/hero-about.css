@@ -11,17 +11,24 @@
 
 .hero__media {
   position: absolute;
-  inset: -8% 0;
+  inset: 0;
   z-index: 0;
   overflow: hidden;
+  width: 100%;
 }
 
 .hero__media img {
   width: 100%;
-  height: 116%;
+  height: 100%;
   object-fit: cover;
-  object-position: center 34%;
+  object-position: center top;
   will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .hero__media img {
+    object-position: center 30%;
+  }
 }
 
 .hero__shade {
