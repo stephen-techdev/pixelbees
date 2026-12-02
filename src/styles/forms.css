@@ -37,7 +37,7 @@
   padding-block: 13px;
   border-bottom: 1px solid var(--line-light);
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: rgba(245, 241, 233, 0.68);
@@ -45,7 +45,7 @@
 
 .enquiry__meta li span {
   font-family: var(--serif);
-  font-size: 12px;
+  font-size: 14px;
   font-style: italic;
   letter-spacing: 0.02em;
   color: var(--champagne);
@@ -59,7 +59,7 @@
   display: block;
   margin-bottom: 10px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(245, 241, 233, 0.55);
@@ -94,7 +94,7 @@
 .enquiry__direct p {
   margin-top: 12px;
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   letter-spacing: 0.1em;
   color: rgba(245, 241, 233, 0.55);
 }
@@ -166,7 +166,7 @@
 
 .wizard__progress-num {
   font-family: var(--serif);
-  font-size: 10px;
+  font-size: clamp(11px, 3.4vw, 13px);
   font-style: italic;
   color: var(--grey-dark);
   transition: color 0.3s var(--ease);
@@ -174,8 +174,8 @@
 
 .wizard__progress-label {
   font-family: var(--sans);
-  font-size: 6.5px;
-  letter-spacing: 0.13em;
+  font-size: clamp(9px, 2.6vw, 11px);
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--grey-dark);
   transition: color 0.3s var(--ease);
@@ -208,7 +208,7 @@
 
 .wizard__stepcount {
   font-family: var(--serif);
-  font-size: 12px;
+  font-size: clamp(12px, 3.4vw, 14px);
   letter-spacing: 0.06em;
   color: var(--ink);
   padding-top: 2px;
@@ -239,7 +239,7 @@
   margin-top: 4px;
   margin-bottom: 20px;
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--grey-dark);
 }
@@ -248,9 +248,9 @@
   display: block;
   margin-bottom: 8px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10.5px;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -302,7 +302,7 @@
 
 .choice__num {
   font-family: var(--serif);
-  font-size: 11px;
+  font-size: 13px;
   font-style: italic;
   color: var(--bronze);
 }
@@ -327,7 +327,7 @@
 
 .choice__blurb {
   font-family: var(--sans);
-  font-size: 8.5px;
+  font-size: 10px;
   line-height: 1.5;
   letter-spacing: 0.02em;
   color: var(--grey-dark);
@@ -390,7 +390,7 @@
 
 .packchoice__index {
   font-family: var(--serif);
-  font-size: 11px;
+  font-size: 13px;
   font-style: italic;
   color: var(--bronze);
 }
@@ -421,7 +421,7 @@
   padding: 2px 6px;
   border: 1px solid rgba(122, 90, 50, 0.5);
   font-family: var(--sans);
-  font-size: 6px;
+  font-size: 10px;
   font-style: normal;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -435,7 +435,7 @@
 
 .packchoice__meta {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   line-height: 1.4;
   letter-spacing: 0.03em;
   color: var(--grey-dark);
@@ -447,7 +447,7 @@
 
 .packchoice__price {
   font-family: var(--sans);
-  font-size: 7px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -474,7 +474,7 @@
   flex: 1;
   padding: 10px 8px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -538,7 +538,7 @@
   margin-top: 5px;
   text-align: right;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   color: var(--grey-dark);
 }
@@ -555,7 +555,7 @@
 
 .review__row dt {
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -582,7 +582,7 @@
   padding-top: 3px;
   border-bottom: 1px solid currentColor;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--bronze);
@@ -609,7 +609,7 @@
 
 .review__note p {
   font-family: var(--sans);
-  font-size: 9.5px;
+  font-size: 11px;
   line-height: 1.6;
   color: #5b554b;
 }
@@ -622,7 +622,7 @@
 
 .wizard__error p {
   font-family: var(--sans);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
   color: #8c3a2b;
 }
@@ -640,7 +640,7 @@
 
 .wizard__time {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -649,7 +649,7 @@
 .wizard__back {
   padding: 10px 4px;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -672,7 +672,7 @@
   border: 1px solid var(--ink);
   border-radius: 999px;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -736,7 +736,7 @@
   justify-content: space-between;
   gap: 8px;
   font-family: var(--sans);
-  font-size: 9.5px;
+  font-size: 11px;
   color: var(--grey-dark);
 }
 

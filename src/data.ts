@@ -12,7 +12,7 @@ export const site = {
   whatsappDisplay: WHATSAPP_DISPLAY,
   instagram: "https://www.instagram.com/pixelbeesphotography/",
   instagramHandle: "@pixelbeesphotography",
-  hours: "Mon — Sun · 09:00 – 21:00 IST",
+  hours: "Mon — Sun · 9:00 AM – 9:00 PM IST",
   established: "2016",
 } as const;
 

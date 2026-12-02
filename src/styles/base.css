@@ -995,7 +995,7 @@ html.lenis body {
   align-items: center;
   gap: 10px;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10.5px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: rgba(245, 241, 233, 0.68);
@@ -1014,7 +1014,7 @@ html.lenis body {
 
 .collections-bar__label {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--champagne);
