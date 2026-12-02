@@ -1,5 +1,5 @@
 import { categories, navLinks, site } from "../data";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowUpRight, BeeMark, Instagram } from "./Icons";
 import { WhatsAppLink } from "./WhatsAppButton";
 
@@ -21,7 +21,7 @@ export function Footer() {
             className="brand brand--footer"
             onClick={(e) => {
               e.preventDefault();
-              scrollToSection("home");
+              navigateTo("home");
             }}
           >
             <BeeMark className="brand__mark" />
@@ -52,7 +52,7 @@ export function Footer() {
                   href={`#${link.id}`}
                   onClick={(e) => {
                     e.preventDefault();
-                    scrollToSection(link.id);
+                    navigateTo(link.id);
                   }}
                 >
                   {link.label}
@@ -73,7 +73,7 @@ export function Footer() {
                     href="#portfolio"
                     onClick={(e) => {
                       e.preventDefault();
-                      scrollToSection("portfolio");
+                      navigateTo("portfolio");
                     }}
                   >
                     {cat.label}

@@ -269,7 +269,7 @@ html.lenis body {
   gap: 14px;
   color: var(--grey-dark);
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   letter-spacing: 0.25em;
   text-transform: uppercase;
@@ -281,7 +281,7 @@ html.lenis body {
 
 .section-meta__index {
   font-family: var(--serif);
-  font-size: 14px;
+  font-size: 16px;
   font-style: italic;
   letter-spacing: 0.02em;
   color: var(--accent);
@@ -296,6 +296,7 @@ html.lenis body {
 
 .section-meta__label {
   padding-top: 1px;
+  font-size: 13px;
 }
 
 /* ---------- Buttons & links ---------- */
@@ -862,7 +863,7 @@ html.lenis body {
 
 .menu__index {
   font-family: var(--sans);
-  font-size: 11px;
+  font-size: 13px;
   letter-spacing: 0.16em;
   color: var(--champagne);
 }
@@ -955,4 +956,66 @@ html.lenis body {
   .brand__name {
     font-size: 17px;
   }
+}
+
+/* ---------- Collections page ---------- */
+.route {
+  animation: routeIn 0.65s var(--ease) both;
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.collections-bar {
+  position: relative;
+  z-index: 6;
+  background: var(--ink);
+  border-bottom: 1px solid rgba(245, 241, 233, 0.1);
+  padding-top: 96px;
+}
+
+.collections-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-block: 18px;
+}
+
+.collections-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 241, 233, 0.68);
+  transition: color 0.35s var(--ease), gap 0.35s var(--ease);
+}
+
+.collections-back:hover {
+  color: var(--champagne);
+  gap: 14px;
+}
+
+.collections-back__icon {
+  width: 14px;
+  height: 14px;
+}
+
+.collections-bar__label {
+  font-family: var(--sans);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--champagne);
 }

@@ -1,6 +1,6 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowRight } from "./Icons";
 import { SplitLines } from "./Reveal";
 import { imageKitUrl } from "../config";
@@ -93,7 +93,7 @@ export function Hero({ ready }: HeroProps) {
               href="#portfolio"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection("portfolio");
+                navigateTo("portfolio");
               }}
             >
               View the portfolio
@@ -104,10 +104,11 @@ export function Hero({ ready }: HeroProps) {
               href="#enquire"
               onClick={(e) => {
                 e.preventDefault();
-                scrollToSection("enquire");
+                navigateTo("enquire");
               }}
             >
               Begin your story
+              <ArrowRight className="btn__icon" />
             </a>
           </motion.div>
 
@@ -128,7 +129,7 @@ export function Hero({ ready }: HeroProps) {
       <motion.button
         type="button"
         className="hero__scroll"
-        onClick={() => scrollToSection("about")}
+        onClick={() => navigateTo("about")}
         initial={{ opacity: 0 }}
         animate={ready ? { opacity: 1 } : {}}
         transition={{ delay: 1.35, duration: 1 }}

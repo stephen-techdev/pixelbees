@@ -27,7 +27,8 @@
 
 @media (max-width: 768px) {
   .hero__media img {
-    object-position: center 30%;
+    /* Keep the couple centred in the narrow mobile crop. */
+    object-position: 32% center;
   }
 }
 
@@ -182,6 +183,62 @@
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
+}
+
+/* The enquiry CTA gets a warmer, more inviting treatment than a plain ghost. */
+.hero__ctas .btn--ghost {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(198, 170, 128, 0.55);
+  background: linear-gradient(
+    120deg,
+    rgba(198, 170, 128, 0.2),
+    rgba(245, 241, 233, 0.04) 55%,
+    rgba(198, 170, 128, 0.14)
+  );
+  color: var(--champagne);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3),
+    inset 0 0 0 1px rgba(198, 170, 128, 0.14);
+}
+
+.hero__ctas .btn--ghost::before {
+  content: "";
+  position: absolute;
+  inset: -40% -15%;
+  z-index: -1;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgba(245, 241, 233, 0.34) 50%,
+    transparent 68%
+  );
+  transform: translateX(-120%) rotate(6deg);
+  transition: transform 0.9s var(--ease);
+}
+
+.hero__ctas .btn--ghost:hover {
+  background: var(--champagne);
+  border-color: var(--champagne);
+  color: #17130d;
+  box-shadow: 0 16px 38px rgba(198, 170, 128, 0.3);
+}
+
+.hero__ctas .btn--ghost:hover::before {
+  transform: translateX(120%) rotate(6deg);
+}
+
+.hero__ctas .btn--ghost .btn__icon {
+  color: currentColor;
+}
+
+@media (max-width: 639px) {
+  .hero__ctas {
+    flex-direction: column;
+  }
+  .hero__ctas .btn {
+    width: 100%;
+  }
 }
 
 .hero__coords {
@@ -348,33 +405,23 @@
   border-top: 1px solid rgba(245, 241, 233, 0.1);
   border-bottom: 1px solid rgba(245, 241, 233, 0.1);
   background: var(--ink-2);
-  padding-block: 17px;
-  overflow: hidden;
+  padding-block: clamp(16px, 2vw, 22px);
 }
 
 .marquee__track {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
   align-items: center;
-  width: max-content;
-  animation: marquee 40s linear infinite;
-}
-
-.marquee:hover .marquee__track,
-.marquee:focus-within .marquee__track {
-  animation-play-state: paused;
-}
-
-.marquee__group {
-  display: flex;
-  align-items: center;
+  justify-content: center;
+  gap: 10px clamp(16px, 2.4vw, 32px);
+  width: 100%;
+  padding-inline: var(--pad);
 }
 
 .marquee__item {
   display: inline-flex;
   align-items: center;
-  gap: 34px;
-  padding-left: 34px;
+  gap: 9px;
   font-family: var(--sans);
   font-size: 8.5px;
   letter-spacing: 0.28em;
@@ -384,19 +431,10 @@
 }
 
 .marquee__spark {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   color: var(--champagne);
   opacity: 0.8;
-}
-
-@keyframes marquee {
-  from {
-    transform: translateY(0);
-  }
-  to {
-    transform: translateY(-50%);
-  }
 }
 
 /* ---------- Shared image motion ---------- */
@@ -473,7 +511,7 @@
   gap: 8px;
   margin-top: 16px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--grey-dark);
@@ -538,7 +576,7 @@
 
 .stat__label {
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 9px;
   line-height: 1.55;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -718,10 +756,10 @@
 
 .process__index {
   font-family: var(--serif);
-  font-size: 12px;
+  font-size: 15px;
   font-style: italic;
   color: var(--champagne);
-  padding-top: 4px;
+  padding-top: 3px;
 }
 
 .process__title {

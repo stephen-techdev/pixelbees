@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { categories, works, type CategoryId } from "../data";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowRight } from "./Icons";
 import { Lightbox } from "./Lightbox";
 import { Reveal, SplitLines } from "./Reveal";
@@ -138,7 +138,7 @@ export function Portfolio() {
           <button
             type="button"
             className="btn btn--outline-dark"
-            onClick={() => scrollToSection("enquire")}
+            onClick={() => navigateTo("enquire")}
           >
             Commission a story
             <ArrowRight className="btn__icon" />

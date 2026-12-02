@@ -1,5 +1,5 @@
 import { site } from "../data";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowRight, ArrowUpRight, Instagram, WhatsApp } from "./Icons";
 import { WhatsAppLink } from "./WhatsAppButton";
 import { Reveal, SplitLines } from "./Reveal";
@@ -52,7 +52,7 @@ export function Contact() {
               <button
                 type="button"
                 className="btn btn--ghost"
-                onClick={() => scrollToSection("enquire")}
+                onClick={() => navigateTo("enquire")}
               >
                 Start an enquiry
                 <ArrowRight className="btn__icon" />

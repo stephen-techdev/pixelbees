@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function useActiveSection(ids: readonly string[]) {
+export function useActiveSection(ids: readonly string[], revision: string | number = "") {
   const [active, setActive] = useState(ids[0] ?? "");
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export function useActiveSection(ids: readonly string[]) {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [ids]);
+  }, [ids, revision]);
 
   return active;
 }

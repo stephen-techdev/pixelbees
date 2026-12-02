@@ -2,7 +2,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { navLinks, site } from "../data";
 import { useActiveSection, useScrolled } from "../lib/hooks";
-import { lockScroll, scrollToSection, unlockScroll } from "../lib/scroll";
+import { lockScroll, unlockScroll } from "../lib/scroll";
+import { navigateTo, type Route } from "../lib/router";
 import { ArrowUpRight, BeeMark, Close, Instagram, WhatsApp } from "./Icons";
 import { BeeIllustration } from "./BeeIllustration";
 import { WhatsAppLink } from "./WhatsAppButton";
@@ -10,9 +11,11 @@ import { WhatsAppLink } from "./WhatsAppButton";
 const SECTION_IDS = navLinks.map((l) => l.id);
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-export function Header() {
+type HeaderProps = { route: Route };
+
+export function Header({ route }: HeaderProps) {
   const scrolled = useScrolled(80);
-  const active = useActiveSection(SECTION_IDS);
+  const active = useActiveSection(SECTION_IDS, route);
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -66,7 +69,7 @@ export function Header() {
   const go = useCallback(
     (id: string) => {
       setOpen(false);
-      window.setTimeout(() => scrollToSection(id), open ? 320 : 0);
+      window.setTimeout(() => navigateTo(id), open ? 320 : 0);
     },
     [open]
   );

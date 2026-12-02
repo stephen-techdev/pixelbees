@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { process } from "../data";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowRight } from "./Icons";
 import { ParallaxImage, Reveal, SplitLines } from "./Reveal";
 import { imageKitUrl } from "../config";
@@ -17,14 +17,12 @@ export function Experience() {
         <div className="experience__grid">
           <div className="experience__visual">
             <ParallaxImage
-              src={imageKitUrl("experience.webp")}
-              srcSet={imageKitUrl("experience-640.webp") + " 640w, " + imageKitUrl("experience-960.webp") + " 960w, " + imageKitUrl("experience-1440.webp") + " 1440w"}
-              sizes="(min-width: 1024px) 46vw, 88vw"
-              alt="Candid wedding documentary moment captured by Pixel Bees"
+              src={imageKitUrl("wedding-04.webp")}
+              alt="Bride smiling during a candid wedding documentary moment"
               ratio="4 / 5"
-              strength={7}
-              width={1440}
-              height={810}
+              strength={6}
+              width={1080}
+              height={1350}
             />
             <div className="experience__stamp">
               <span>Directed</span>
@@ -78,7 +76,7 @@ export function Experience() {
               <button
                 type="button"
                 className="text-link text-link--light"
-                onClick={() => scrollToSection("packages")}
+                onClick={() => navigateTo("packages")}
               >
                 Explore the experience tiers
                 <ArrowRight className="text-link__icon" />

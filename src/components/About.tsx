@@ -1,5 +1,5 @@
 import { site } from "../data";
-import { scrollToSection } from "../lib/scroll";
+import { navigateTo } from "../lib/router";
 import { ArrowRight, BeeMark } from "./Icons";
 import { MaskImage, ParallaxImage, Reveal, SplitLines } from "./Reveal";
 import { imageKitUrl } from "../config";
@@ -104,7 +104,7 @@ export function About() {
                 <button
                   type="button"
                   className="text-link"
-                  onClick={() => scrollToSection("experience")}
+                  onClick={() => navigateTo("experience")}
                 >
                   Our approach
                   <ArrowRight className="text-link__icon" />
