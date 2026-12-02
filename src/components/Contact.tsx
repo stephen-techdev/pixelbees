@@ -1,6 +1,7 @@
-import { site, waLink } from "../data";
+import { site } from "../data";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowRight, ArrowUpRight, Instagram, WhatsApp } from "./Icons";
+import { WhatsAppLink } from "./WhatsAppButton";
 import { Reveal, SplitLines } from "./Reveal";
 import { SectionMeta } from "./SectionMeta";
 
@@ -8,7 +9,16 @@ export function Contact() {
   return (
     <section id="contact" className="contact section section--dark" aria-labelledby="contact-title">
       <div className="contact__media" aria-hidden="true">
-        <img src="/images/contact.webp" alt="" loading="lazy" decoding="async" />
+        <img
+          src="/images/contact.webp"
+          srcSet="/images/contact-768.webp 768w, /images/contact-1200.webp 1200w, /images/contact.webp 1440w"
+          sizes="100vw"
+          alt=""
+          width={1440}
+          height={1440}
+          loading="lazy"
+          decoding="async"
+        />
       </div>
       <div className="contact__shade" aria-hidden="true" />
 
@@ -31,17 +41,13 @@ export function Contact() {
               where it begins.
             </p>
             <div className="contact__aside-actions">
-              <a
+              <WhatsAppLink
                 className="btn btn--champagne"
-                href={waLink(
-                  "Hello Pixel Bees, I'd like to enquire about a photography commission. Could you share availability and next steps?"
-                )}
-                target="_blank"
-                rel="noopener noreferrer"
+                message="Hello Pixel Bees, I'd like to enquire about a photography commission. Could you share availability and next steps?"
               >
                 <WhatsApp className="btn__icon btn__icon--left" />
                 WhatsApp the studio
-              </a>
+              </WhatsAppLink>
               <button
                 type="button"
                 className="btn btn--ghost"
@@ -67,10 +73,14 @@ export function Contact() {
 
           <div className="contact__cell">
             <span className="contact__label">WhatsApp</span>
-            <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+            <WhatsAppLink
+              className="contact__wa-link"
+              message="Hello Pixel Bees, I'd like to enquire about a photography commission."
+              ariaLabel={`Message ${site.fullName} on WhatsApp at ${site.whatsappDisplay}`}
+            >
               {site.whatsappDisplay}
               <ArrowUpRight className="contact__link-icon" />
-            </a>
+            </WhatsAppLink>
             <span className="contact__small">{site.hours}</span>
           </div>
 

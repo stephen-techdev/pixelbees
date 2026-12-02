@@ -1,5 +1,6 @@
 import { packages, type FormatId, type PackageId } from "../data";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight, WhatsApp } from "./Icons";
+import { WhatsAppLink } from "./WhatsAppButton";
 import { Reveal, SplitLines } from "./Reveal";
 import { SectionMeta } from "./SectionMeta";
 
@@ -75,14 +76,24 @@ export function Packages({ onEnquire }: PackagesProps) {
                       <span>Investment</span>
                       <strong>On request</strong>
                     </div>
-                    <button
-                      type="button"
-                      className={`pkg__cta ${premium ? "pkg__cta--dark" : ""}`}
-                      onClick={() => onEnquire({ format: formatByPackage[pkg.id], pkg: pkg.id })}
-                    >
-                      Enquire
-                      <ArrowUpRight className="pkg__cta-icon" />
-                    </button>
+                    <div className="pkg__actions">
+                      <button
+                        type="button"
+                        className={`pkg__cta ${premium ? "pkg__cta--dark" : ""}`}
+                        onClick={() => onEnquire({ format: formatByPackage[pkg.id], pkg: pkg.id })}
+                      >
+                        Enquire
+                        <ArrowUpRight className="pkg__cta-icon" />
+                      </button>
+                      <WhatsAppLink
+                        className="pkg__wa"
+                        message={`Hello Pixel Bees, I'd like to enquire about the ${pkg.name} package (${pkg.tier}). Could you share availability and next steps?`}
+                        ariaLabel={`Enquire about the ${pkg.name} package on WhatsApp`}
+                      >
+                        <WhatsApp className="pkg__wa-icon" />
+                        WhatsApp
+                      </WhatsAppLink>
+                    </div>
                   </footer>
                 </article>
               </Reveal>

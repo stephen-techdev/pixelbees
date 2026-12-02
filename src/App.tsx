@@ -11,7 +11,7 @@ import { Packages } from "./components/Packages";
 import { Portfolio } from "./components/Portfolio";
 import { Preloader } from "./components/Preloader";
 import { Testimonials } from "./components/Testimonials";
-import { WhatsAppFloat } from "./components/WhatsAppFloat";
+import { WhatsAppButton } from "./components/WhatsAppButton";
 import type { FormatId, PackageId } from "./data";
 import { destroyScroll, initScroll, scrollToSection } from "./lib/scroll";
 
@@ -25,10 +25,13 @@ export default function App() {
     if ("scrollRestoration" in window.history) {
       window.history.scrollRestoration = "manual";
     }
+    // Start the smooth-scroll loop only after the entrance has finished, so
+    // the intro does not compete with it for main-thread time.
+    if (!ready) return;
     window.scrollTo(0, 0);
     initScroll();
     return () => destroyScroll();
-  }, []);
+  }, [ready]);
 
   useEffect(() => {
     if (!ready) return;
@@ -65,7 +68,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      <WhatsAppButton />
     </>
   );
 }

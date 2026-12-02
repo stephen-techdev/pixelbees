@@ -11,6 +11,7 @@ import {
   type SessionType,
 } from "../data";
 import { ArrowRight, ArrowUpRight, WhatsApp } from "./Icons";
+import { WhatsAppLink } from "./WhatsAppButton";
 import { Reveal, SplitLines } from "./Reveal";
 import { SectionMeta } from "./SectionMeta";
 
@@ -161,16 +162,13 @@ export function Enquiry({ seed }: EnquiryProps) {
             <Reveal delay={0.2}>
               <div className="enquiry__direct">
                 <span>Prefer to speak first?</span>
-                <a
-                  href={waLink(
-                    "Hello Pixel Bees, I'd like to talk about a photography commission before starting an enquiry."
-                  )}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WhatsAppLink
+                  className="enquiry__direct-link"
+                  message="Hello Pixel Bees, I'd like to talk about a photography commission before starting an enquiry."
                 >
                   Message the studio
                   <ArrowUpRight className="enquiry__direct-icon" />
-                </a>
+                </WhatsAppLink>
                 <p>{site.hours}</p>
               </div>
             </Reveal>
@@ -385,7 +383,7 @@ export function Enquiry({ seed }: EnquiryProps) {
                     Continue
                     <ArrowRight className="wizard__next-icon" />
                   </button>
-                ) : (
+                ) : waHref ? (
                   <a
                     className="wizard__send"
                     href={waHref}
@@ -396,10 +394,15 @@ export function Enquiry({ seed }: EnquiryProps) {
                     <WhatsApp className="wizard__send-icon" />
                     Send via WhatsApp
                   </a>
+                ) : (
+                  <button type="button" className="wizard__send" disabled>
+                    <WhatsApp className="wizard__send-icon" />
+                    WhatsApp coming soon
+                  </button>
                 )}
               </div>
 
-              {step === 4 && sent && (
+              {step === 4 && sent && waHref && (
                 <div className="wizard__sent" role="status">
                   <p>Your enquiry is ready in WhatsApp.</p>
                   <a href={waHref} target="_blank" rel="noopener noreferrer">

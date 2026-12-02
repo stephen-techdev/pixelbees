@@ -1,5 +1,5 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useRef, type CSSProperties, type ReactNode } from "react";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -51,9 +51,11 @@ export function SplitLines({
     return (
       <span className={className}>
         {lines.map((line, i) => (
-          <span className={`line-mask ${lineClassName ?? ""}`} key={i}>
-            <span className="line-inner-static">{line}</span>
-          </span>
+          <Fragment key={i}>
+            <span className={`line-mask ${lineClassName ?? ""}`}>
+              <span className="line-inner-static">{line}</span>
+            </span>{" "}
+          </Fragment>
         ))}
       </span>
     );
@@ -79,11 +81,13 @@ export function SplitLines({
       variants={container}
     >
       {lines.map((line, i) => (
-        <span className={`line-mask ${lineClassName ?? ""}`} key={i}>
-          <motion.span className="line-inner" variants={child}>
-            {line}
-          </motion.span>
-        </span>
+        <Fragment key={i}>
+          <span className={`line-mask ${lineClassName ?? ""}`}>
+            <motion.span className="line-inner" variants={child}>
+              {line}
+            </motion.span>
+          </span>{" "}
+        </Fragment>
       ))}
     </motion.span>
   );
@@ -96,9 +100,24 @@ type MaskImageProps = {
   ratio?: string;
   eager?: boolean;
   style?: CSSProperties;
+  width?: number;
+  height?: number;
+  srcSet?: string;
+  sizes?: string;
 };
 
-export function MaskImage({ src, alt, className, ratio = "4 / 5", eager = false, style }: MaskImageProps) {
+export function MaskImage({
+  src,
+  alt,
+  className,
+  ratio = "4 / 5",
+  eager = false,
+  style,
+  width,
+  height,
+  srcSet,
+  sizes,
+}: MaskImageProps) {
   const reduce = useReducedMotion();
   return (
     <motion.div
@@ -111,7 +130,11 @@ export function MaskImage({ src, alt, className, ratio = "4 / 5", eager = false,
     >
       <motion.img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
+        width={width}
+        height={height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         initial={reduce ? false : { scale: 1.18 }}
@@ -131,6 +154,10 @@ type ParallaxProps = {
   strength?: number;
   eager?: boolean;
   children?: ReactNode;
+  width?: number;
+  height?: number;
+  srcSet?: string;
+  sizes?: string;
 };
 
 export function ParallaxImage({
@@ -141,6 +168,10 @@ export function ParallaxImage({
   strength = 8,
   eager = false,
   children,
+  width,
+  height,
+  srcSet,
+  sizes,
 }: ParallaxProps) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -151,7 +182,11 @@ export function ParallaxImage({
     <div ref={ref} className={`parallax ${className ?? ""}`} style={{ aspectRatio: ratio }}>
       <motion.img
         src={src}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={alt}
+        width={width}
+        height={height}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         style={reduce ? undefined : { y }}

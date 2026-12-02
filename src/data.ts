@@ -1,3 +1,5 @@
+import { WHATSAPP_DISPLAY, WHATSAPP_NUMBER, whatsappHref } from "./config";
+
 export const site = {
   name: "Pixel Bees",
   fullName: "Pixel Bees Photography",
@@ -6,16 +8,16 @@ export const site = {
   city: "Salem",
   region: "Tamil Nadu",
   country: "India",
-  whatsapp: "918925101994",
-  whatsappDisplay: "+91 89251 01994",
+  whatsapp: WHATSAPP_NUMBER,
+  whatsappDisplay: WHATSAPP_DISPLAY,
   instagram: "https://www.instagram.com/pixelbeesphotography/",
   instagramHandle: "@pixelbeesphotography",
   hours: "Mon — Sun · 09:00 – 21:00 IST",
   established: "2016",
 } as const;
 
-export const waLink = (message: string) =>
-  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+/** Returns null while the WhatsApp number is unconfigured. */
+export const waLink = (message: string) => whatsappHref(message);
 
 export const navLinks = [
   { id: "home", label: "Home" },
@@ -44,8 +46,10 @@ export type Work = {
   category: CategoryId;
   image: string;
   alt: string;
-  span: 4 | 5 | 6 | 7 | 8;
+  span: 4 | 5 | 6 | 7 | 8 | 12;
   ratio: string;
+  width: number;
+  height: number;
 };
 
 export const works: Work[] = [
@@ -57,8 +61,10 @@ export const works: Work[] = [
     category: "fashion",
     image: "/images/work/fashion-01.webp",
     alt: "Editorial fashion portrait against a concrete studio backdrop",
-    span: 7,
-    ratio: "4 / 3",
+    span: 5,
+    ratio: "4 / 5",
+    width: 1280,
+    height: 1600,
   },
   {
     id: "w02",
@@ -68,8 +74,10 @@ export const works: Work[] = [
     category: "wedding",
     image: "/images/work/wedding-01.webp",
     alt: "Bride in traditional South Indian wedding attire during the muhurtham",
-    span: 5,
-    ratio: "4 / 5",
+    span: 7,
+    ratio: "1 / 1",
+    width: 1079,
+    height: 1079,
   },
   {
     id: "w03",
@@ -79,8 +87,10 @@ export const works: Work[] = [
     category: "fineart",
     image: "/images/work/fineart-01.webp",
     alt: "Fine art portrait with dramatic directional studio light",
-    span: 4,
-    ratio: "3 / 4",
+    span: 7,
+    ratio: "3 / 2",
+    width: 1440,
+    height: 960,
   },
   {
     id: "w04",
@@ -90,8 +100,10 @@ export const works: Work[] = [
     category: "creative",
     image: "/images/work/creative-04.webp",
     alt: "Dark and moody culinary photography, styled for an editorial feature",
-    span: 4,
+    span: 5,
     ratio: "1 / 1",
+    width: 1440,
+    height: 1440,
   },
   {
     id: "w05",
@@ -101,8 +113,10 @@ export const works: Work[] = [
     category: "wedding",
     image: "/images/work/wedding-02.webp",
     alt: "Candid wedding documentary photograph of a couple on the shoreline",
-    span: 4,
-    ratio: "3 / 4",
+    span: 7,
+    ratio: "16 / 9",
+    width: 1440,
+    height: 810,
   },
   {
     id: "w06",
@@ -114,6 +128,8 @@ export const works: Work[] = [
     alt: "Close-up beauty campaign portrait with sculpted lighting",
     span: 5,
     ratio: "4 / 5",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "w07",
@@ -123,8 +139,10 @@ export const works: Work[] = [
     category: "fineart",
     image: "/images/work/fineart-02.webp",
     alt: "Fine art outdoor portrait framed by soft natural foliage",
-    span: 7,
-    ratio: "16 / 10",
+    span: 4,
+    ratio: "4 / 5",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "w08",
@@ -134,8 +152,10 @@ export const works: Work[] = [
     category: "creative",
     image: "/images/work/creative-02.webp",
     alt: "Stage performance captured in motion with theatrical lighting",
-    span: 5,
-    ratio: "4 / 3",
+    span: 8,
+    ratio: "16 / 9",
+    width: 1440,
+    height: 810,
   },
   {
     id: "w09",
@@ -145,8 +165,10 @@ export const works: Work[] = [
     category: "wedding",
     image: "/images/work/wedding-03.webp",
     alt: "Bridal portrait in heirloom jewellery and warm heritage light",
-    span: 7,
-    ratio: "3 / 2",
+    span: 4,
+    ratio: "1 / 1",
+    width: 1440,
+    height: 1440,
   },
   {
     id: "w10",
@@ -157,7 +179,9 @@ export const works: Work[] = [
     image: "/images/work/fashion-03.webp",
     alt: "Fashion editorial hair and beauty styling photographed indoors",
     span: 4,
-    ratio: "3 / 4",
+    ratio: "4 / 5",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "w11",
@@ -168,7 +192,9 @@ export const works: Work[] = [
     image: "/images/work/fineart-03.webp",
     alt: "Candid fine art portrait of a child in natural light",
     span: 4,
-    ratio: "1 / 1",
+    ratio: "4 / 5",
+    width: 1280,
+    height: 1600,
   },
   {
     id: "w12",
@@ -180,6 +206,8 @@ export const works: Work[] = [
     alt: "Costumed mythological studio portrait with rich colour and shadow",
     span: 4,
     ratio: "4 / 5",
+    width: 1279,
+    height: 1600,
   },
   {
     id: "w13",
@@ -189,8 +217,10 @@ export const works: Work[] = [
     category: "wedding",
     image: "/images/work/wedding-04.webp",
     alt: "Editorial bridal portrait in a palace-inspired setting",
-    span: 5,
+    span: 4,
     ratio: "4 / 5",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "w14",
@@ -200,8 +230,10 @@ export const works: Work[] = [
     category: "fineart",
     image: "/images/work/fineart-04.webp",
     alt: "Warm documentary family portrait at home",
-    span: 7,
-    ratio: "16 / 10",
+    span: 4,
+    ratio: "4 / 5",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "w15",
@@ -211,8 +243,10 @@ export const works: Work[] = [
     category: "creative",
     image: "/images/work/creative-01.webp",
     alt: "Musician with a guitar in a low-key studio portrait",
-    span: 6,
-    ratio: "4 / 3",
+    span: 12,
+    ratio: "3 / 2",
+    width: 1440,
+    height: 960,
   },
 ];
 
@@ -300,6 +334,8 @@ export type Testimonial = {
   image: string;
   alt: string;
   project: string;
+  width: number;
+  height: number;
 };
 
 export const testimonials: Testimonial[] = [
@@ -312,6 +348,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/work/wedding-02.webp",
     alt: "Elena and Marcus on their wedding day",
     project: "Shoreline Vows · 2026",
+    width: 1440,
+    height: 810,
   },
   {
     id: "t2",
@@ -322,6 +360,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/about-detail.webp",
     alt: "Creative director portrait from a beauty campaign",
     project: "HD Beauty Campaign · 2026",
+    width: 999,
+    height: 1248,
   },
   {
     id: "t3",
@@ -332,6 +372,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/about-main.webp",
     alt: "Fine art portrait of Dr. Adrian Vance",
     project: "Solitude & Sound · 2025",
+    width: 1200,
+    height: 1500,
   },
   {
     id: "t4",
@@ -342,6 +384,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/experience.webp",
     alt: "Sasha and Julian photographed during their wedding documentary",
     project: "Mugurtham Traditions · 2026",
+    width: 1440,
+    height: 810,
   },
   {
     id: "t5",
@@ -352,6 +396,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/work/fineart-04.webp",
     alt: "The Iyer family photographed at home",
     project: "A Quiet Afternoon · 2025",
+    width: 1080,
+    height: 1350,
   },
   {
     id: "t6",
@@ -362,6 +408,8 @@ export const testimonials: Testimonial[] = [
     image: "/images/people/chef-vivek.webp",
     alt: "Chef Vivek in his culinary studio",
     project: "Aperture & Appetite · 2025",
+    width: 1440,
+    height: 1440,
   },
 ];
 

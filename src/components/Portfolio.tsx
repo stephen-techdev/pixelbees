@@ -1,7 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { categories, works, type CategoryId } from "../data";
-import { useCallback } from "react";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowRight, ArrowUpRight } from "./Icons";
 import { Lightbox } from "./Lightbox";
@@ -46,23 +45,24 @@ export function Portfolio() {
 
         <div className="portfolio__head">
           <h2 id="portfolio-title" className="display portfolio__title">
-            <SplitLines
-              inView
-              lines={[<>A study in</>, <>light &amp;</>, <em>emotion.</em>]}
-            />
+            <SplitLines inView lines={[<>A study in</>, <>light &amp;</>, <em>emotion.</em>]} />
           </h2>
           <Reveal className="portfolio__intro" delay={0.15}>
             <p>
-              A curated archive of commissions — fashion editorials, wedding
-              documentaries, fine art portraits and studio experiments. Each frame is
-              built, not merely taken.
+              A curated archive of commissions — fashion editorials, wedding documentaries,
+              fine art portraits and studio experiments. Each frame is built, not merely
+              taken.
             </p>
             <span className="portfolio__archive">Archive 2025 — 2026</span>
           </Reveal>
         </div>
 
         <Reveal delay={0.1}>
-          <div className="filters" role="group" aria-label="Filter the portfolio by photography category">
+          <div
+            className="filters"
+            role="group"
+            aria-label="Filter the portfolio by photography category"
+          >
             {categories.map((cat) => (
               <button
                 key={cat.id}
@@ -78,18 +78,23 @@ export function Portfolio() {
           </div>
         </Reveal>
 
+        <p className="sr-only" aria-live="polite">
+          Showing {filtered.length} {filtered.length === 1 ? "frame" : "frames"}
+          {filter === "all" ? " from the archive" : ` in ${labelFor(filter as CategoryId)}`}.
+        </p>
+
         <motion.div layout className="work-grid">
           <AnimatePresence mode="popLayout">
             {filtered.map((item, i) => (
               <motion.figure
                 layout
                 key={item.id}
-                className="work"
+                className={`work ${item.span === 12 ? "work--wide" : ""}`}
                 style={{ "--span": item.span } as CSSProperties}
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 26 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
-                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               >
                 <button
                   type="button"
@@ -97,8 +102,17 @@ export function Portfolio() {
                   style={{ aspectRatio: item.ratio }}
                   onClick={() => setOpenIndex(i)}
                   aria-label={`Open ${item.title} in the full-screen lightbox`}
+                  aria-haspopup="dialog"
                 >
-                  <img src={item.image} alt={item.alt} loading="lazy" decoding="async" />
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width={item.width}
+                    height={item.height}
+                    loading="lazy"
+                    decoding="async"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 45vw"
+                  />
                   <span className="work__veil" aria-hidden="true" />
                   <span className="work__view" aria-hidden="true">
                     View frame
@@ -107,12 +121,17 @@ export function Portfolio() {
                   <span className="work__num" aria-hidden="true">
                     {String(i + 1).padStart(2, "0")}
                   </span>
+                  <span className="work__cat" aria-hidden="true">
+                    {labelFor(item.category)}
+                  </span>
                 </button>
                 <figcaption className="work__caption">
                   <span className="work__title">{item.title}</span>
                   <span className="work__sub">
                     {labelFor(item.category)}
-                    <span className="work__dot" aria-hidden="true">·</span>
+                    <span className="work__dot" aria-hidden="true">
+                      ·
+                    </span>
                     {item.location} · {item.year}
                   </span>
                 </figcaption>

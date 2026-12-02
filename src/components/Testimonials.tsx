@@ -54,7 +54,14 @@ export function Testimonials() {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               >
-                <img src={active.image} alt={active.alt} loading="lazy" decoding="async" />
+                <img
+                  src={active.image}
+                  alt={active.alt}
+                  width={active.width}
+                  height={active.height}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <figcaption>
                   <span>{active.project}</span>
                   <span>{active.category}</span>
@@ -99,7 +106,14 @@ export function Testimonials() {
                   aria-label={`Show testimonial from ${t.name}`}
                   aria-pressed={i === index}
                 >
-                  <img src={t.image} alt="" loading="lazy" decoding="async" />
+                  <img
+                    src={t.image}
+                    alt=""
+                    width={t.width}
+                    height={t.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </button>
               ))}
             </div>

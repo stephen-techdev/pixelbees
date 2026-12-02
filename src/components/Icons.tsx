@@ -61,10 +61,38 @@ export function Instagram({ className }: IconProps) {
 export function BeeMark({ className }: IconProps) {
   return (
     <svg className={className} viewBox="0 0 44 44" fill="none" aria-hidden="true">
-      <circle cx="22" cy="22" r="10.5" stroke="currentColor" strokeWidth="1.1" />
-      <path d="M22 4v7M22 33v7M4 22h7M33 22h7" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-      <path d="M22 16.5v11M16.5 22h11" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-      <circle cx="22" cy="22" r="1.4" fill="currentColor" />
+      <ellipse
+        cx="16.5"
+        cy="14.5"
+        rx="5.6"
+        ry="9.2"
+        transform="rotate(-32 16.5 14.5)"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <ellipse
+        cx="27.5"
+        cy="14.5"
+        rx="5.6"
+        ry="9.2"
+        transform="rotate(32 27.5 14.5)"
+        stroke="currentColor"
+        strokeWidth="1.1"
+      />
+      <ellipse cx="22" cy="25" rx="7.4" ry="12" stroke="currentColor" strokeWidth="1.1" />
+      <path
+        d="M15.5 21.5h13M16.2 26.5h11.6M18.5 31.5h7"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
+      <circle cx="22" cy="11" r="4" stroke="currentColor" strokeWidth="1.1" />
+      <path
+        d="M19.6 7.8 18 4.6M24.4 7.8 26 4.6M22 37v3.4"
+        stroke="currentColor"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

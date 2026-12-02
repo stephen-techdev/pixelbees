@@ -1,44 +1,75 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { navLinks, site } from "../data";
 import { useActiveSection, useScrolled } from "../lib/hooks";
 import { lockScroll, scrollToSection, unlockScroll } from "../lib/scroll";
 import { ArrowUpRight, BeeMark, Close, Instagram, WhatsApp } from "./Icons";
+import { BeeIllustration } from "./BeeIllustration";
+import { WhatsAppLink } from "./WhatsAppButton";
 
 const SECTION_IDS = navLinks.map((l) => l.id);
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function Header() {
-  const scrolled = useScrolled(60);
+  const scrolled = useScrolled(80);
   const active = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const menuRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const burgerRef = useRef<HTMLButtonElement>(null);
+
+  const close = useCallback(() => {
+    setOpen(false);
+    window.setTimeout(() => burgerRef.current?.focus(), 80);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
     lockScroll();
-    const focusTimer = window.setTimeout(() => closeRef.current?.focus(), 80);
+    window.setTimeout(() => closeRef.current?.focus(), 120);
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        event.preventDefault();
+        close();
+        return;
+      }
+      if (event.key !== "Tab") return;
+
+      const focusable = Array.from(
+        menuRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        ) ?? []
+      );
+      if (!focusable.length) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      const current = document.activeElement;
+
+      if (event.shiftKey && (current === first || current === menuRef.current)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && current === last) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener("keydown", onKey);
+
+    document.addEventListener("keydown", onKey);
     return () => {
-      window.clearTimeout(focusTimer);
-      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("keydown", onKey);
       unlockScroll();
     };
-  }, [open]);
+  }, [open, close]);
 
-  const close = () => {
-    setOpen(false);
-    window.setTimeout(() => burgerRef.current?.focus(), 60);
-  };
-
-  const go = (id: string) => {
-    setOpen(false);
-    window.setTimeout(() => scrollToSection(id), open ? 250 : 0);
-  };
+  const go = useCallback(
+    (id: string) => {
+      setOpen(false);
+      window.setTimeout(() => scrollToSection(id), open ? 320 : 0);
+    },
+    [open]
+  );
 
   return (
     <>
@@ -54,7 +85,7 @@ export function Header() {
           >
             <BeeMark className="brand__mark" />
             <span className="brand__type">
-              <span className="brand__name">Pixelbees</span>
+              <span className="brand__name">Pixel Bees</span>
               <span className="brand__sub">Photography</span>
             </span>
             <span className="sr-only"> — home</span>
@@ -96,6 +127,7 @@ export function Header() {
               aria-label={open ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={open}
               aria-controls="mobile-menu"
+              aria-haspopup="dialog"
               onClick={() => setOpen((v) => !v)}
             >
               <span />
@@ -109,10 +141,12 @@ export function Header() {
         {open && (
           <motion.div
             id="mobile-menu"
+            ref={menuRef}
             className="menu"
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
+            tabIndex={-1}
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
@@ -120,9 +154,19 @@ export function Header() {
             data-lenis-prevent
           >
             <div className="menu__glow" aria-hidden="true" />
+            <div className="menu__bee" aria-hidden="true">
+              <BeeIllustration />
+            </div>
+
             <div className="menu__top shell">
               <span className="menu__label">Navigation</span>
-              <button type="button" ref={closeRef} className="menu__close" onClick={close} aria-label="Close navigation menu">
+              <button
+                type="button"
+                ref={closeRef}
+                className="menu__close"
+                onClick={close}
+                aria-label="Close navigation menu"
+              >
                 <Close className="menu__close-icon" />
               </button>
             </div>
@@ -138,7 +182,7 @@ export function Header() {
                   }}
                   initial={{ opacity: 0, y: 26 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.22 + i * 0.06, duration: 0.6, ease: EASE }}
+                  transition={{ delay: 0.22 + i * 0.055, duration: 0.6, ease: EASE }}
                 >
                   <span className="menu__index">{String(i + 1).padStart(2, "0")}</span>
                   <span className="menu__word">{link.label}</span>
@@ -160,9 +204,9 @@ export function Header() {
                 <a href={site.instagram} target="_blank" rel="noopener noreferrer">
                   <Instagram className="menu__social-icon" /> Instagram
                 </a>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">
+                <WhatsAppLink className="menu__social-link" message={site.tagline}>
                   <WhatsApp className="menu__social-icon" /> WhatsApp
-                </a>
+                </WhatsAppLink>
               </div>
             </div>
           </motion.div>

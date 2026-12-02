@@ -17,9 +17,13 @@ export function Experience() {
           <div className="experience__visual">
             <ParallaxImage
               src="/images/experience.webp"
+              srcSet="/images/experience-640.webp 640w, /images/experience-960.webp 960w, /images/experience-1440.webp 1440w"
+              sizes="(min-width: 1024px) 46vw, 88vw"
               alt="Candid wedding documentary moment captured by Pixel Bees"
               ratio="4 / 5"
               strength={7}
+              width={1440}
+              height={810}
             />
             <div className="experience__stamp">
               <span>Directed</span>

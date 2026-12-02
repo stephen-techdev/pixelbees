@@ -1,6 +1,7 @@
-import { categories, navLinks, site, waLink } from "../data";
+import { categories, navLinks, site } from "../data";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowUpRight, BeeMark, ChevronUp, Instagram, WhatsApp } from "./Icons";
+import { WhatsAppLink } from "./WhatsAppButton";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -86,10 +87,14 @@ export function Footer() {
           <h3>Connect</h3>
           <ul>
             <li>
-              <a href={waLink("Hello Pixel Bees, I'd like to enquire about a photography session.")} target="_blank" rel="noopener noreferrer">
+              <WhatsAppLink
+                className="footer__wa-link"
+                message="Hello Pixel Bees, I'd like to enquire about a photography session."
+                ariaLabel={`Message ${site.fullName} on WhatsApp at ${site.whatsappDisplay}`}
+              >
                 <WhatsApp className="footer__icon" />
                 {site.whatsappDisplay}
-              </a>
+              </WhatsAppLink>
             </li>
             <li>
               <a href={site.instagram} target="_blank" rel="noopener noreferrer">

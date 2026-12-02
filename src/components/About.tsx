@@ -22,15 +22,23 @@ export function About() {
           <div className="about__visual">
             <ParallaxImage
               src="/images/about-main.webp"
+              srcSet="/images/about-main-640.webp 640w, /images/about-main-960.webp 960w, /images/about-main.webp 1200w"
+              sizes="(min-width: 1024px) 45vw, 92vw"
               alt="Fine art portrait photographed in the Pixel Bees studio"
               ratio="4 / 5"
               strength={6}
+              width={1200}
+              height={1500}
             />
             <div className="about__detail">
               <MaskImage
                 src="/images/about-detail.webp"
+                srcSet="/images/about-detail-480.webp 480w, /images/about-detail.webp 999w"
+                sizes="(min-width: 1024px) 22vw, 43vw"
                 alt="Close-up editorial beauty detail with sculpted light"
-                ratio="3 / 4"
+                ratio="4 / 5"
+                width={999}
+                height={1248}
               />
             </div>
             <span className="about__vertical" aria-hidden="true">
