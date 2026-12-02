@@ -885,8 +885,8 @@
 .back-to-top {
   position: fixed;
   bottom: 80px;
-  left: 24px;
-  z-index: 90;
+  right: 24px;
+  z-index: 95;
   display: none;
   align-items: center;
   justify-content: center;
@@ -926,14 +926,14 @@
 @media (min-width: 640px) {
   .back-to-top {
     bottom: 100px;
-    left: 32px;
+    right: 32px;
   }
 }
 
 @media (max-width: 359px) {
   .back-to-top {
     bottom: 60px;
-    left: 14px;
+    right: 14px;
     width: 40px;
     height: 40px;
   }
