@@ -819,6 +819,39 @@
   transform: translate(0, -50%);
 }
 
+/* ---------- Back-to-top arrow above WhatsApp ---------- */
+.wa-float__back-to-top {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: 50%;
+  transform: translateX(50%);
+  background: var(--ivory);
+  color: var(--ink);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease), transform 0.3s var(--ease);
+  z-index: 100;
+}
+
+.wa-float__back-to-top:hover {
+  background: var(--champagne);
+  color: var(--ink);
+}
+
+.wa-float:hover .wa-float__back-to-top,
+.wa-float:focus-visible .wa-float__back-to-top {
+  opacity: 1;
+  pointer-events: auto;
+}
+
 @media (min-width: 640px) {
   .wa-float {
     right: max(24px, env(safe-area-inset-right));
