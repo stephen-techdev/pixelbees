@@ -1,6 +1,6 @@
 import { categories, navLinks, site } from "../data";
 import { scrollToSection } from "../lib/scroll";
-import { ArrowUpRight, BeeMark, ChevronUp, Instagram, WhatsApp } from "./Icons";
+import { ArrowUpRight, BeeMark, ChevronUp, Instagram } from "./Icons";
 import { WhatsAppLink } from "./WhatsAppButton";
 
 export function Footer() {
@@ -92,7 +92,6 @@ export function Footer() {
                 message="Hello Pixel Bees, I'd like to enquire about a photography session."
                 ariaLabel={`Message ${site.fullName} on WhatsApp at ${site.whatsappDisplay}`}
               >
-                <WhatsApp className="footer__icon" />
                 {site.whatsappDisplay}
               </WhatsAppLink>
             </li>

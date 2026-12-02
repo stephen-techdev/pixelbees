@@ -394,7 +394,7 @@
   display: block;
   margin-bottom: 9px;
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 10px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--champagne);
@@ -436,10 +436,10 @@
   display: block;
   margin-top: 7px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.35);
+  color: rgba(245, 241, 233, 0.62);
 }
 
 .contact__cell--mark {
@@ -469,10 +469,10 @@
   gap: 8px 24px;
   padding-block: 20px 8px;
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.32);
+  color: rgba(245, 241, 233, 0.55);
 }
 
 @media (min-width: 700px) {
@@ -574,21 +574,21 @@
 .footer__studio {
   margin-top: 16px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 11px;
   line-height: 1.7;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.55);
+  color: rgba(245, 241, 233, 0.7);
 }
 
 .footer__nav h3,
 .footer__connect h3 {
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 10px;
   font-weight: 400;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.55);
+  color: rgba(245, 241, 233, 0.7);
 }
 
 .footer__nav ul,
@@ -639,10 +639,10 @@
 .footer__hours {
   margin-top: 12px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.06em;
   line-height: 1.6;
-  color: rgba(245, 241, 233, 0.55);
+  color: rgba(245, 241, 233, 0.7);
 }
 
 .footer__bottom {
@@ -653,14 +653,14 @@
   gap: 12px 24px;
   padding-block: 20px 26px;
   font-family: var(--sans);
-  font-size: 7.5px;
+  font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.5);
+  color: rgba(245, 241, 233, 0.65);
 }
 
 .footer__credit {
-  color: rgba(245, 241, 233, 0.5);
+  color: rgba(245, 241, 233, 0.65);
 }
 
 .footer__top {
@@ -668,10 +668,10 @@
   align-items: center;
   gap: 6px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.55);
+  color: rgba(245, 241, 233, 0.72);
   transition: color 0.3s var(--ease);
 }
 

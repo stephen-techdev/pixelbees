@@ -20,10 +20,8 @@ export function Hero({ ready }: HeroProps) {
     <section id="home" className="hero" ref={ref} aria-label="Introduction">
       <div className="hero__media">
         <motion.img
-          src="/images/hero.webp"
-          srcSet="/images/hero-720.webp 720w, /images/hero.webp 1024w"
-          sizes="100vw"
-          alt="Cinematic editorial portrait from the Pixel Bees archive"
+          src="/images/hero-beach.svg"
+          alt="Cinematic view of a quiet sunlit beach"
           width={1024}
           height={1024}
           style={reduce ? undefined : { y: bgY }}

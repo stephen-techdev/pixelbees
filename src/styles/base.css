@@ -647,7 +647,7 @@ html.lenis body {
 .brand__sub {
   margin-top: 5px;
   font-family: var(--sans);
-  font-size: 6.5px;
+  font-size: 8px;
   font-weight: 400;
   letter-spacing: 0.44em;
   text-transform: uppercase;
@@ -663,11 +663,11 @@ html.lenis body {
 .nav__links a {
   position: relative;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.6);
+  color: rgba(245, 241, 233, 0.72);
   padding-block: 7px;
   transition: color 0.35s var(--ease);
 }
@@ -706,7 +706,7 @@ html.lenis body {
   padding: 12px 20px;
   border: 1px solid rgba(245, 241, 233, 0.24);
   border-radius: 2px;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -797,10 +797,10 @@ html.lenis body {
 }
 
 .menu__label {
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.5);
+  color: rgba(245, 241, 233, 0.7);
 }
 
 .menu__close {
@@ -861,7 +861,7 @@ html.lenis body {
 
 .menu__index {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   color: var(--champagne);
 }
@@ -903,10 +903,10 @@ html.lenis body {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.65);
+  color: rgba(245, 241, 233, 0.78);
   transition: color 0.3s var(--ease);
 }
 
