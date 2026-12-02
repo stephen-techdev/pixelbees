@@ -1,14 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
-import { About } from "./components/About";
 import { Contact } from "./components/Contact";
 import { Enquiry, type EnquirySeed } from "./components/Enquiry";
-import { Experience } from "./components/Experience";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
 import { Marquee } from "./components/Marquee";
 import { Packages } from "./components/Packages";
-import { Portfolio } from "./components/Portfolio";
+import { Redirectional } from "./components/Redirectional";
 import { Preloader } from "./components/Preloader";
 import { Testimonials } from "./components/Testimonials";
 import { WhatsAppButton } from "./components/WhatsAppButton";
@@ -60,9 +58,7 @@ export default function App() {
       <main id="main">
         <Hero ready={ready} />
         <Marquee />
-        <About />
-        <Experience />
-        <Portfolio />
+        <Redirectional />
         <Packages onEnquire={startEnquiry} />
         <Enquiry seed={seed} />
         <Testimonials />

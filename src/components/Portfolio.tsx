@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import { categories, works, type CategoryId } from "../data";
 import { scrollToSection } from "../lib/scroll";
-import { ArrowRight, ArrowUpRight } from "./Icons";
+import { ArrowRight } from "./Icons";
 import { Lightbox } from "./Lightbox";
 import { Reveal, SplitLines } from "./Reveal";
 import { SectionMeta } from "./SectionMeta";
@@ -113,17 +113,6 @@ export function Portfolio() {
                     decoding="async"
                     sizes="(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 45vw"
                   />
-                  <span className="work__veil" aria-hidden="true" />
-                  <span className="work__view" aria-hidden="true">
-                    View frame
-                    <ArrowUpRight className="work__view-icon" />
-                  </span>
-                  <span className="work__num" aria-hidden="true">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="work__cat" aria-hidden="true">
-                    {labelFor(item.category)}
-                  </span>
                 </button>
                 <figcaption className="work__caption">
                   <span className="work__title">{item.title}</span>

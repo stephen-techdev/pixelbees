@@ -354,8 +354,10 @@
 
 .marquee__track {
   display: flex;
+  flex-direction: column;
+  align-items: center;
   width: max-content;
-  animation: marquee 46s linear infinite;
+  animation: marquee 40s linear infinite;
 }
 
 .marquee:hover .marquee__track,
@@ -390,10 +392,10 @@
 
 @keyframes marquee {
   from {
-    transform: translateX(0);
+    transform: translateY(0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translateY(-50%);
   }
 }
 

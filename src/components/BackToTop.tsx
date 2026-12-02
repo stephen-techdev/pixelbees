@@ -7,27 +7,33 @@ export function BackToTop() {
   const reduce = useReducedMotion();
   const [show, setShow] = useState(false);
 
-  // Show back-to-top button when user scrolls down
+  // Only appear after the user scrolls away from the top of the page.
   useEffect(() => {
-    let timeoutId: any;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const update = () => setShow(window.scrollY > 0);
+    update();
+
     const handleScroll = () => {
-      clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        const isAtTop = window.pageYOffset <= 0;
-        setShow(!isAtTop);
-      }, 150);
+      if (timeoutId) clearTimeout(timeoutId);
+      timeoutId = setTimeout(update, 100);
     };
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId);
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
     <button
       type="button"
-      className="back-to-top"
-      onClick={() => reduce ? window.scrollTo(0, 0) : scrollToTop()}
+      className={`back-to-top${show ? " visible" : ""}`}
+      onClick={() => (reduce ? window.scrollTo(0, 0) : scrollToTop())}
       aria-label="Back to top"
-      style={{ display: show ? "block" : "none" }}
+      tabIndex={show ? 0 : -1}
+      aria-hidden={!show}
     >
       <ChevronUp className="back-to-top__icon" />
     </button>
