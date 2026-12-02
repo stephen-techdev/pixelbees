@@ -13,6 +13,7 @@ import { Preloader } from "./components/Preloader";
 import { Testimonials } from "./components/Testimonials";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 import type { FormatId, PackageId } from "./data";
+import { BackToTop } from "./components/BackToTop";
 import { destroyScroll, initScroll, scrollToSection } from "./lib/scroll";
 
 const sectionIds = ["home", "about", "portfolio", "experience", "packages", "enquire", "testimonials", "contact"];
@@ -69,6 +70,7 @@ export default function App() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <BackToTop />
     </>
   );
 }

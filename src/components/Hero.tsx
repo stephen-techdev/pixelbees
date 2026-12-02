@@ -3,6 +3,7 @@ import { useRef } from "react";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowRight } from "./Icons";
 import { SplitLines } from "./Reveal";
+import { imageKitUrl } from "../config";
 
 type HeroProps = { ready: boolean };
 
@@ -20,10 +21,10 @@ export function Hero({ ready }: HeroProps) {
     <section id="home" className="hero" ref={ref} aria-label="Introduction">
       <div className="hero__media">
         <motion.img
-          src="/images/hero-beach.svg"
-          alt="Cinematic view of a quiet sunlit beach"
-          width={1024}
-          height={1024}
+          src={imageKitUrl("wedding-02.webp")}
+          alt="Candid wedding documentary photograph of a couple on the shoreline"
+          width={1440}
+          height={810}
           style={reduce ? undefined : { y: bgY }}
           initial={reduce ? false : { scale: 1.08 }}
           animate={{ scale: 1 }}

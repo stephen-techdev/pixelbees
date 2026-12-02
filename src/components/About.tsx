@@ -2,6 +2,7 @@ import { site } from "../data";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowRight, BeeMark } from "./Icons";
 import { MaskImage, ParallaxImage, Reveal, SplitLines } from "./Reveal";
+import { imageKitUrl } from "../config";
 import { SectionMeta } from "./SectionMeta";
 
 const stats = [
@@ -21,8 +22,8 @@ export function About() {
         <div className="about__grid">
           <div className="about__visual">
             <ParallaxImage
-              src="/images/about-main.webp"
-              srcSet="/images/about-main-640.webp 640w, /images/about-main-960.webp 960w, /images/about-main.webp 1200w"
+              src={imageKitUrl("about-main.webp")}
+              srcSet={imageKitUrl("about-main-640.webp") + " 640w, " + imageKitUrl("about-main-960.webp") + " 960w, " + imageKitUrl("about-main.webp") + " 1200w"}
               sizes="(min-width: 1024px) 45vw, 92vw"
               alt="Fine art portrait photographed in the Pixel Bees studio"
               ratio="4 / 5"
@@ -32,8 +33,8 @@ export function About() {
             />
             <div className="about__detail">
               <MaskImage
-                src="/images/about-detail.webp"
-                srcSet="/images/about-detail-480.webp 480w, /images/about-detail.webp 999w"
+                src={imageKitUrl("about-detail.webp")}
+                srcSet={imageKitUrl("about-detail-480.webp") + " 480w, " + imageKitUrl("about-detail.webp") + " 999w"}
                 sizes="(min-width: 1024px) 22vw, 43vw"
                 alt="Close-up editorial beauty detail with sculpted light"
                 ratio="4 / 5"

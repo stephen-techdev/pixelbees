@@ -3,6 +3,7 @@ import { process } from "../data";
 import { scrollToSection } from "../lib/scroll";
 import { ArrowRight } from "./Icons";
 import { ParallaxImage, Reveal, SplitLines } from "./Reveal";
+import { imageKitUrl } from "../config";
 import { SectionMeta } from "./SectionMeta";
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
@@ -16,8 +17,8 @@ export function Experience() {
         <div className="experience__grid">
           <div className="experience__visual">
             <ParallaxImage
-              src="/images/experience.webp"
-              srcSet="/images/experience-640.webp 640w, /images/experience-960.webp 960w, /images/experience-1440.webp 1440w"
+              src={imageKitUrl("experience.webp")}
+              srcSet={imageKitUrl("experience-640.webp") + " 640w, " + imageKitUrl("experience-960.webp") + " 960w, " + imageKitUrl("experience-1440.webp") + " 1440w"}
               sizes="(min-width: 1024px) 46vw, 88vw"
               alt="Candid wedding documentary moment captured by Pixel Bees"
               ratio="4 / 5"

@@ -1,6 +1,6 @@
 import { categories, navLinks, site } from "../data";
 import { scrollToSection } from "../lib/scroll";
-import { ArrowUpRight, BeeMark, ChevronUp, Instagram } from "./Icons";
+import { ArrowUpRight, BeeMark, Instagram } from "./Icons";
 import { WhatsAppLink } from "./WhatsAppButton";
 
 export function Footer() {
@@ -111,15 +111,6 @@ export function Footer() {
       <div className="shell footer__bottom">
         <p>© {year} {site.fullName}. All rights reserved.</p>
         <p className="footer__credit">Photography by the studio · Site crafted with intention</p>
-        <button
-          type="button"
-          className="footer__top"
-          onClick={() => scrollToSection("home")}
-          aria-label="Back to top"
-        >
-          Back to top
-          <ChevronUp className="footer__top-icon" />
-        </button>
       </div>
     </footer>
   );

@@ -63,3 +63,15 @@ export function unlockScroll() {
     document.body.classList.remove("is-locked");
   }
 }
+
+export function scrollToTop() {
+  if (lenis) {
+    lenis.scrollTo(0, {
+      offset: 0,
+      duration: 1.2,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
+    });
+    return;
+  }
+  window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+}

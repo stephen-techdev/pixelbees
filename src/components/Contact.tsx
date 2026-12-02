@@ -3,6 +3,7 @@ import { scrollToSection } from "../lib/scroll";
 import { ArrowRight, ArrowUpRight, Instagram, WhatsApp } from "./Icons";
 import { WhatsAppLink } from "./WhatsAppButton";
 import { Reveal, SplitLines } from "./Reveal";
+import { imageKitUrl } from "../config";
 import { SectionMeta } from "./SectionMeta";
 
 export function Contact() {
@@ -10,8 +11,8 @@ export function Contact() {
     <section id="contact" className="contact section section--dark" aria-labelledby="contact-title">
       <div className="contact__media" aria-hidden="true">
         <img
-          src="/images/contact.webp"
-          srcSet="/images/contact-768.webp 768w, /images/contact-1200.webp 1200w, /images/contact.webp 1440w"
+          src={imageKitUrl("contact.webp")}
+          srcSet={imageKitUrl("contact-768.webp") + " 768w, " + imageKitUrl("contact-1200.webp") + " 1200w, " + imageKitUrl("contact.webp") + " 1440w"}
           sizes="100vw"
           alt=""
           width={1440}

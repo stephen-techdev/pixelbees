@@ -10,6 +10,14 @@
  */
 export const WHATSAPP_NUMBER = "919345125667";
 
+/** ImageKit CDN endpoint */
+export const IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/7dggkgq8v";
+
+/** Helper: full ImageKit URL for a local media-library path */
+export function imageKitUrl(path: string): string {
+  return `${IMAGEKIT_URL_ENDPOINT}${path}`;
+}
+
 /** Human-readable version shown on the website. */
 export const WHATSAPP_DISPLAY = "+91 93451 25667";
 
