@@ -651,7 +651,7 @@ html.lenis body {
   font-weight: 400;
   letter-spacing: 0.44em;
   text-transform: uppercase;
-  color: rgba(245, 241, 233, 0.58);
+  color: var(--bronze);
 }
 
 .nav__links {
