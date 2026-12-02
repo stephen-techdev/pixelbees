@@ -13,9 +13,16 @@ export const WHATSAPP_NUMBER = "919345125667";
 /** ImageKit CDN endpoint */
 export const IMAGEKIT_URL_ENDPOINT = "https://ik.imagekit.io/7dggkgq8v";
 
-/** Helper: full ImageKit URL for a local media-library path */
+/**
+ * Builds a full ImageKit CDN URL for a media-library path.
+ *
+ * The leading slash matters: the endpoint has no trailing slash, so
+ * `${endpoint}${path}` produced `.../7dggkgq8vwedding-02.webp`, which 404s.
+ * Normalise both sides so callers can pass "file.webp" or "/file.webp".
+ */
 export function imageKitUrl(path: string): string {
-  return `${IMAGEKIT_URL_ENDPOINT}${path}`;
+  const cleanPath = path.replace(/^\/+/, "");
+  return `${IMAGEKIT_URL_ENDPOINT.replace(/\/+$/, "")}/${cleanPath}`;
 }
 
 /** Human-readable version shown on the website. */

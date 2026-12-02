@@ -255,9 +255,9 @@ html.lenis body {
 
 .eyebrow {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
   color: var(--grey);
 }
@@ -269,9 +269,9 @@ html.lenis body {
   gap: 14px;
   color: var(--grey-dark);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 400;
-  letter-spacing: 0.28em;
+  letter-spacing: 0.25em;
   text-transform: uppercase;
 }
 
@@ -309,9 +309,9 @@ html.lenis body {
   border: 1px solid transparent;
   border-radius: 2px;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   line-height: 1;
   white-space: nowrap;
@@ -387,9 +387,9 @@ html.lenis body {
   padding-bottom: 7px;
   border-bottom: 1px solid currentColor;
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   transition: color 0.4s var(--ease), gap 0.4s var(--ease);
 }
@@ -544,11 +544,11 @@ html.lenis body {
 .preloader__sub {
   margin-top: 14px;
   font-family: var(--sans);
-  font-size: 8px;
-  letter-spacing: 0.52em;
+  font-size: 10px;
+  letter-spacing: 0.45em;
   text-transform: uppercase;
   color: var(--champagne);
-  padding-left: 0.52em;
+  padding-left: 0.45em;
 }
 
 .preloader__bar {
@@ -577,8 +577,8 @@ html.lenis body {
   justify-content: space-between;
   gap: 16px;
   font-family: var(--sans);
-  font-size: 8px;
-  letter-spacing: 0.26em;
+  font-size: 10px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: rgba(245, 241, 233, 0.5);
 }
@@ -647,9 +647,9 @@ html.lenis body {
 .brand__sub {
   margin-top: 5px;
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 400;
-  letter-spacing: 0.44em;
+  letter-spacing: 0.4em;
   text-transform: uppercase;
   color: var(--bronze);
 }
