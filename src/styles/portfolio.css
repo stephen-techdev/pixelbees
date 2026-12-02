@@ -128,6 +128,29 @@
   background: #ddd6c9;
   cursor: zoom-in;
   text-align: left;
+  transition: box-shadow 0.4s var(--ease);
+}
+
+.work__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: clamp(8px, 2vw, 12px);
+  padding: 2px;
+  background: linear-gradient(135deg, var(--champagne), var(--bronze), var(--champagne));
+  background-size: 180% 180%;
+  z-index: 1;
+  opacity: 0;
+  animation: borderShimmer 3s ease-in-out infinite;
+}
+
+.work__media:hover::before {
+  opacity: 1;
+}
+
+@keyframes borderShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
 .work__media img {
