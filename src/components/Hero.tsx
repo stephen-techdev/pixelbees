@@ -1,13 +1,16 @@
-import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { navigateTo } from "../lib/router";
+import { heroSlides } from "../data";
 import { ArrowRight } from "./Icons";
 import { SplitLines } from "./Reveal";
-import { imageKitUrl } from "../config";
 
 type HeroProps = { ready: boolean };
 
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
+const SLIDE_MS = 6200;
+
+const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Hero({ ready }: HeroProps) {
   const ref = useRef<HTMLElement>(null);
@@ -17,22 +20,62 @@ export function Hero({ ready }: HeroProps) {
   const contentY = useTransform(scrollYProgress, [0, 1], ["0%", "-13%"]);
   const fade = useTransform(scrollYProgress, [0, 0.85], [1, 0]);
 
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  // Don't advance while the visitor is in another tab.
+  useEffect(() => {
+    const onVisibility = () => setPaused(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  // Auto-advance, restarting the clock whenever the slide changes.
+  useEffect(() => {
+    if (reduce || paused || !ready) return;
+    const id = window.setInterval(() => {
+      setActive((i) => (i + 1) % heroSlides.length);
+    }, SLIDE_MS);
+    return () => window.clearInterval(id);
+  }, [reduce, paused, ready, active]);
+
+  // Warm the next frame so the cross-fade never lands on a blank image.
+  useEffect(() => {
+    const next = heroSlides[(active + 1) % heroSlides.length];
+    const img = new Image();
+    img.src = next.src;
+  }, [active]);
+
+  const slide = heroSlides[active];
+
   return (
     <section id="home" className="hero" ref={ref} aria-label="Introduction">
-      <div className="hero__media">
-        <motion.img
-          src={imageKitUrl("wedding-02.webp")}
-          alt="Candid wedding documentary photograph of a couple on the shoreline"
-          width={1440}
-          height={810}
-          style={reduce ? undefined : { y: bgY }}
-          initial={reduce ? false : { scale: 1.08 }}
-          animate={{ scale: 1 }}
-          transition={{ duration: 2.8, ease: EASE }}
-          fetchPriority="high"
-          decoding="async"
-        />
-      </div>
+      <motion.div className="hero__media" style={reduce ? undefined : { y: bgY }}>
+        <AnimatePresence initial={false}>
+          <motion.img
+            key={slide.src}
+            className="hero__slide"
+            src={slide.src}
+            alt={slide.alt}
+            width={slide.width}
+            height={slide.height}
+            style={reduce ? undefined : { willChange: "transform, opacity" }}
+            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.07 }}
+            animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            exit={{ opacity: 0 }}
+            transition={
+              reduce
+                ? { opacity: { duration: 0.4 } }
+                : {
+                    opacity: { duration: 1.15, ease: "easeInOut" },
+                    scale: { duration: SLIDE_MS / 1000 + 0.6, ease: "linear" },
+                  }
+            }
+            fetchPriority={active === 0 ? "high" : "auto"}
+            decoding="async"
+          />
+        </AnimatePresence>
+      </motion.div>
       <div className="hero__shade" aria-hidden="true" />
       <div className="hero__frame" aria-hidden="true" />
       <div className="hero__grain" aria-hidden="true" />
@@ -123,6 +166,31 @@ export function Hero({ ready }: HeroProps) {
             <span>Salem · India</span>
             <span>11.66° N / 78.14° E</span>
           </motion.div>
+        </div>
+      </motion.div>
+
+      <motion.div
+        className="hero__nav"
+        initial={{ opacity: 0 }}
+        animate={ready ? { opacity: 1 } : {}}
+        transition={{ delay: 1.35, duration: 1 }}
+      >
+        <span className="hero__nav-count" aria-hidden="true">
+          <em>{pad(active + 1)}</em> / {pad(heroSlides.length)}
+        </span>
+        <div className="hero__dots" role="group" aria-label="Featured photographs">
+          {heroSlides.map((s, i) => (
+            <button
+              key={s.src}
+              type="button"
+              className={`hero__dot${i === active ? " is-active" : ""}`}
+              aria-label={`Show photograph ${i + 1} of ${heroSlides.length}`}
+              aria-current={i === active ? "true" : undefined}
+              onClick={() => setActive(i)}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ))}
         </div>
       </motion.div>
 

@@ -1,6 +1,7 @@
 import { navigateTo } from "../lib/router";
 import { ArrowLeft } from "./Icons";
 import { Experience } from "./Experience";
+import { InstagramFeed } from "./InstagramFeed";
 import { Portfolio } from "./Portfolio";
 import { Testimonials } from "./Testimonials";
 
@@ -26,6 +27,7 @@ export function Redirectional() {
       </div>
       <Experience />
       <Portfolio />
+      <InstagramFeed />
       <Testimonials />
     </>
   );
