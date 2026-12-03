@@ -269,16 +269,16 @@ export const heroSlides: HeroSlide[] = [
     height: 809,
   },
   {
-    src: "/media/instagram/bridal-ringlight.webp",
-    alt: "Bride lit by a ring light while getting ready",
+    src: "/media/instagram/feed-radiant.webp",
+    alt: "Bride smiling in a blue and gold saree with jasmine garlands",
     width: 1440,
     height: 810,
   },
   {
-    src: "/media/instagram/bridal-studio.webp",
-    alt: "Bridal portrait against a rust-coloured studio backdrop",
-    width: 1080,
-    height: 1350,
+    src: "/media/instagram/feed-couple.webp",
+    alt: "Couple in wedding attire photographed against a dark studio backdrop",
+    width: 1440,
+    height: 810,
   },
   {
     src: "/media/instagram/bridal-diya.webp",
@@ -287,10 +287,10 @@ export const heroSlides: HeroSlide[] = [
     height: 810,
   },
   {
-    src: "/media/instagram/portrait-child.webp",
-    alt: "Studio portrait of a smiling child in a red shirt",
-    width: 1120,
-    height: 1400,
+    src: "/media/instagram/bridal-ringlight.webp",
+    alt: "Bride lit by a ring light while getting ready",
+    width: 1440,
+    height: 810,
   },
 ];
 

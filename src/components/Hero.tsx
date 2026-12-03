@@ -52,6 +52,16 @@ export function Hero({ ready }: HeroProps) {
     <section id="home" className="hero" ref={ref} aria-label="Introduction">
       <motion.div className="hero__media" style={reduce ? undefined : { y: bgY }}>
         <AnimatePresence initial={false}>
+          <motion.div
+            key={`backdrop-${slide.src}`}
+            className="hero__backdrop"
+            style={{ backgroundImage: `url("${slide.src}")` }}
+            aria-hidden="true"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.15, ease: "easeInOut" }}
+          />
           <motion.img
             key={slide.src}
             className="hero__slide"
@@ -59,18 +69,11 @@ export function Hero({ ready }: HeroProps) {
             alt={slide.alt}
             width={slide.width}
             height={slide.height}
-            style={reduce ? undefined : { willChange: "transform, opacity" }}
-            initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.07 }}
-            animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1 }}
+            style={reduce ? undefined : { willChange: "opacity" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={
-              reduce
-                ? { opacity: { duration: 0.4 } }
-                : {
-                    opacity: { duration: 1.15, ease: "easeInOut" },
-                    scale: { duration: SLIDE_MS / 1000 + 0.6, ease: "linear" },
-                  }
-            }
+            transition={{ opacity: { duration: 1.15, ease: "easeInOut" } }}
             fetchPriority={active === 0 ? "high" : "auto"}
             decoding="async"
           />

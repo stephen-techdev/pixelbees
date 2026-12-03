@@ -99,7 +99,7 @@ export function Portfolio() {
                 <button
                   type="button"
                   className="work__media"
-                  style={{ aspectRatio: item.ratio }}
+                  style={{ "--aspect": item.ratio } as CSSProperties}
                   onClick={() => setOpenIndex(i)}
                   aria-label={`Open ${item.title} in the full-screen lightbox`}
                   aria-haspopup="dialog"

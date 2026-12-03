@@ -310,6 +310,29 @@
   }
 }
 
+@media (max-width: 719px) {
+  /* Full photographs on phones: a two-column masonry strip instead of fixed
+     crops, so landscape and portrait frames keep their real proportions. */
+  .ig__grid {
+    display: block;
+    column-count: 2;
+    column-gap: 10px;
+  }
+  .ig__cell {
+    break-inside: avoid;
+    margin-bottom: 10px;
+  }
+  .ig__tile {
+    aspect-ratio: auto;
+  }
+  .ig__tile img {
+    height: auto;
+  }
+  .ig__tile--video {
+    aspect-ratio: 9 / 16;
+  }
+}
+
 @media (max-width: 479px) {
   .ig__meta {
     left: 12px;
