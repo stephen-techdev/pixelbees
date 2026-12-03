@@ -34,7 +34,12 @@
 
 @media (max-width: 768px) {
   /* On phones the full photograph stays visible inside the frame; a blurred
-     copy of the same shot fills the space around it. */
+     copy of the same shot fills the space around it. The photo band is nudged
+     down so the headline sits on top of the image, not above it. */
+  .hero__media img {
+    object-position: center 40%;
+  }
+
   .hero__backdrop {
     display: block;
     position: absolute;
